@@ -1201,7 +1201,8 @@ static int bs_psy_get_property(struct power_supply *psy,
 				qmax += bm_update_psy_property(bm->gm2, QMAX_DESIGN);
 
 		val->intval = bs_data->bat_capacity * qmax;
-		power_supply_get_property(gm->ti_bms_psy, POWER_SUPPLY_PROP_CHARGE_COUNTER, val);
+		power_supply_get_property(gm->ti_bms_psy, POWER_SUPPLY_PROP_CHARGE_FULL, val);
+		val->intval = val->intval / 100 * bs_data->bat_capacity;
 		break;
 	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
 		power_supply_get_property(gm->ti_bms_psy, POWER_SUPPLY_PROP_VOLTAGE_NOW, val);
